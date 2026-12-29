@@ -5,17 +5,17 @@ repos:
     hooks:
       - id: add-trailing-comma
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.4
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: ["--fix", "--quiet"]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.3.1
+    rev: v2.5.0
     hooks:
       - id: mypy
-        additional_dependencies: [pytest==9.1.1]
+        additional_dependencies: [pytest==9.2.0]
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.5.1
+    rev: 26.12.0
     hooks:
       - id: black
   - repo: https://github.com/adrienverge/yamllint
@@ -23,7 +23,7 @@ repos:
     hooks:
       - id: yamllint
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.38.0
+    rev: 0.40.0
     hooks:
       # The only check that reads action.yml, which is this repo's product.
       - id: check-github-actions
@@ -39,13 +39,20 @@ repos:
       # calls. Also cover examples/, which customers copy verbatim.
       - id: actionlint
         files: ^(\.github/workflows/|examples/)
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: v1.33.1
+    hooks:
+      # Security audit of the CI config. --offline keeps it deterministic and
+      # token-free (the online audits need a GitHub token).
+      - id: zizmor
+        args: ["--no-progress", "--offline"]
   - repo: https://github.com/codespell-project/codespell
     rev: v2.4.3
     hooks:
       - id: codespell
         files: ^.*\.(py|md|yml|yaml|toml)$
   - repo: https://github.com/crate-ci/typos
-    rev: v1.49.0
+    rev: v1.53.0
     hooks:
       - id: typos
   - repo: https://github.com/pre-commit/pre-commit-hooks
